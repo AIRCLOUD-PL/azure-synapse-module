@@ -4,7 +4,7 @@
 
 # azure-synapse-module
 
-**Azure Synapse Analytics Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Synapse Analytics Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-synapse-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-synapse-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -29,7 +29,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "synapse" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-synapse-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-synapse-module.git?ref=v2.0.0"
 
   # required inputs
   environment                          = "..."
@@ -45,7 +45,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "synapse" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-synapse-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-synapse-module.git?ref=v2.0.0"
 
   synapse_workspace_name              = "synapse-prod-westeurope-001"
   location                          = "westeurope"
@@ -65,7 +65,7 @@ module "synapse" {
 
 ```hcl
 module "synapse" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-synapse-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-synapse-module.git?ref=v2.0.0"
 
   synapse_workspace_name              = "synapse-prod-westeurope-001"
   location                          = "westeurope"
@@ -229,15 +229,15 @@ MIT
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -246,7 +246,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_private_endpoint.synapse_dev](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_private_endpoint.synapse_sql](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_private_endpoint.synapse_sql_on_demand](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
@@ -267,7 +267,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_auditing_policy_retention_in_days"></a> [auditing\_policy\_retention\_in\_days](#input\_auditing\_policy\_retention\_in\_days) | Retention days for auditing logs | `number` | `30` | no |
 | <a name="input_auditing_policy_storage_account_access_key"></a> [auditing\_policy\_storage\_account\_access\_key](#input\_auditing\_policy\_storage\_account\_access\_key) | Storage account access key for auditing | `string` | `null` | no |
 | <a name="input_auditing_policy_storage_endpoint"></a> [auditing\_policy\_storage\_endpoint](#input\_auditing\_policy\_storage\_endpoint) | Storage endpoint for auditing policy | `string` | `null` | no |
@@ -299,7 +299,7 @@ No modules.
 | <a name="input_security_alert_policy_retention_days"></a> [security\_alert\_policy\_retention\_days](#input\_security\_alert\_policy\_retention\_days) | Retention days for security alerts | `number` | `30` | no |
 | <a name="input_security_alert_policy_storage_account_access_key"></a> [security\_alert\_policy\_storage\_account\_access\_key](#input\_security\_alert\_policy\_storage\_account\_access\_key) | Storage account access key for security alerts | `string` | `null` | no |
 | <a name="input_security_alert_policy_storage_endpoint"></a> [security\_alert\_policy\_storage\_endpoint](#input\_security\_alert\_policy\_storage\_endpoint) | Storage endpoint for security alerts | `string` | `null` | no |
-| <a name="input_spark_pools"></a> [spark\_pools](#input\_spark\_pools) | Spark pools configuration | <pre>map(object({<br/>    node_size_family = string<br/>    node_size        = string<br/>    node_count       = optional(number, 3)<br/><br/>    auto_scale = optional(object({<br/>      max_node_count = number<br/>      min_node_count = number<br/>    }))<br/><br/>    auto_pause = optional(object({<br/>      delay_in_minutes = number<br/>    }))<br/><br/>    spark_version = optional(string, "3.2")<br/><br/>    library_requirement = optional(object({<br/>      content  = string<br/>      filename = string<br/>    }))<br/>  }))</pre> | `{}` | no |
+| <a name="input_spark_pools"></a> [spark\_pools](#input\_spark\_pools) | Spark pools configuration | <pre>map(object({<br/>    node_size_family = string<br/>    node_size        = string<br/>    node_count       = optional(number, 3)<br/><br/>    auto_scale = optional(object({<br/>      max_node_count = number<br/>      min_node_count = number<br/>    }))<br/><br/>    auto_pause = optional(object({<br/>      delay_in_minutes = number<br/>    }))<br/><br/>    spark_version = optional(string, "3.4")<br/><br/>    library_requirement = optional(object({<br/>      content  = string<br/>      filename = string<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_sql_administrator_login"></a> [sql\_administrator\_login](#input\_sql\_administrator\_login) | SQL administrator login name | `string` | `null` | no |
 | <a name="input_sql_administrator_login_password"></a> [sql\_administrator\_login\_password](#input\_sql\_administrator\_login\_password) | SQL administrator login password | `string` | `null` | no |
 | <a name="input_sql_identity_control_enabled"></a> [sql\_identity\_control\_enabled](#input\_sql\_identity\_control\_enabled) | Enable SQL identity control | `bool` | `true` | no |
@@ -314,7 +314,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_dedicated_sql_pools"></a> [dedicated\_sql\_pools](#output\_dedicated\_sql\_pools) | Dedicated SQL pools |
 | <a name="output_firewall_rules"></a> [firewall\_rules](#output\_firewall\_rules) | Firewall rules |
 | <a name="output_identity"></a> [identity](#output\_identity) | Managed identity block |

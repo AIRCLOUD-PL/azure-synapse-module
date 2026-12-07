@@ -259,7 +259,7 @@ variable "spark_pools" {
       delay_in_minutes = number
     }))
 
-    spark_version = optional(string, "3.2")
+    spark_version = optional(string, "3.4")
 
     library_requirement = optional(object({
       content  = string
